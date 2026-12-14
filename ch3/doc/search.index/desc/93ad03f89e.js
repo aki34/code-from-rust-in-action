@@ -1,0 +1,1 @@
+rd_("BeReturns the file\xe2\x80\x99s length in bytes.CjNew files are assumed to be empty, but a name is required.CkRepresents a \xe2\x80\x9cfile\xe2\x80\x9d, which probably lives on a file \xe2\x80\xa6AoReturns the argument unchanged.BaCalls <code>U::from(self)</code>.AjReturns the file\xe2\x80\x99s name.CeSimulating files one step at a time.     // &lt;1&gt;")
