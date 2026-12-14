@@ -1,4 +1,4 @@
-use graphics::math::{Vec2d, add, mul_scalar};    // <1>
+use piston_window::graphics::math::{Vec2d, add, mul_scalar};    // <1>
 
 use piston_window::*;                            // <2>
 
@@ -9,7 +9,7 @@ use std::alloc::{GlobalAlloc, System, Layout};   // <4>
 use std::time::Instant;                          // <5>
 
 
-#[global_allocator]                              // <6>
+// #[global_allocator]                              // <6>
 static ALLOCATOR: ReportingAllocator = ReportingAllocator;
 
 struct ReportingAllocator;                       // <7>
@@ -17,7 +17,7 @@ struct ReportingAllocator;                       // <7>
 unsafe impl GlobalAlloc for ReportingAllocator {
   unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
     let start = Instant::now();
-    let ptr = System.alloc(layout);              // <8>
+    let ptr = unsafe{System.alloc(layout)};              // <8>
     let end = Instant::now();
     let time_taken = end - start;
     let bytes_requested = layout.size();
@@ -27,7 +27,7 @@ unsafe impl GlobalAlloc for ReportingAllocator {
   }
 
   unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-    System.dealloc(ptr, layout);
+    unsafe {System.dealloc(ptr, layout)};
   }
 }
 
