@@ -73,8 +73,8 @@ fn main() {
 
   let sat_ids = fetch_sat_ids();
 
-  for sat_id in sat_ids {
-    let sat = base.connect(sat_id);
+  for sat_id in sat_ids.iter().rev() {
+    let sat = base.connect(*sat_id);
 
     let msg = sat.recv(&mut mail);
     println!("{:?}: {:?}", sat, msg);
