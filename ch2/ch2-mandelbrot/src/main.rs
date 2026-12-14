@@ -1,7 +1,6 @@
 use num::complex::Complex;    // <1>
 
 fn calculate_mandelbrot(      // <2>
-
   max_iters: usize,           // <3>
   x_min: f64,                 // <4>
   x_max: f64,                 // <4>
@@ -17,10 +16,10 @@ fn calculate_mandelbrot(      // <2>
     let mut row: Vec<usize> = Vec::with_capacity(height);
     for img_x in 0..width {
 
-      let x_percent = (img_x as f64 / width as f64);
-      let y_percent = (img_y as f64 / height as f64);
+      let x_percent = img_x as f64 / width as f64;
+      let y_percent = img_y as f64 / height as f64;
       let cx = x_min + (x_max - x_min) * x_percent; // <8>
-      let cy = y_min + (y_max - y_min) * y_percent; // <8>
+      let cy: f64 = y_min + (y_max - y_min) * y_percent; // <8>
       let escaped_at = mandelbrot_at_point(cx, cy, max_iters);
       row.push(escaped_at);
     }
@@ -71,7 +70,7 @@ fn render_mandelbrot(escape_vals: Vec<Vec<usize>>) {
 
 fn main() {
   
-  let mandelbrot = calculate_mandelbrot(1000, -2.0, 1.0, -1.0,
+  let mandelbrot: Vec<Vec<usize>> = calculate_mandelbrot(1000, -2.0, 1.0, -1.0,
                                         1.0, 100, 24);
 
   render_mandelbrot(mandelbrot);

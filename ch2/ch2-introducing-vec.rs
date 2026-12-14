@@ -41,11 +41,13 @@ through millions of pages?";
       }
     }
   }
-
-  for local_ctx in ctx.iter() {
+  println!("{}", String::from("*").repeat(50));
+  for (j, local_ctx) in ctx.iter().enumerate() {
+    println!("{}", tags[j]);
     for &(i, ref line) in local_ctx.iter() {       // <9>
       let line_num = i + 1;
       println!("{}: {}", line_num, line);
     }
+  println!("{}", String::from("*").repeat(50));
   }
 }

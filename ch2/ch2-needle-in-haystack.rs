@@ -8,8 +8,8 @@ fn main() {
       println!("{}", item);
     }
 
-    // if reference == &needle { // <4>
-    //   println!("{}", reference);
-    // }
+    if reference == &needle { // <4>
+      println!("{}", reference);
+    }
   }
 }
